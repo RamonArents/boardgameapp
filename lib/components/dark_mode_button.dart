@@ -13,9 +13,7 @@ class DarkModeButton extends StatelessWidget {
       icon: ValueListenableBuilder<bool>(
         valueListenable: isDarkModeNotifier,
         builder: (context, isDarkMode, child) {
-          return isDarkMode
-              ?  Icon(Icons.dark_mode)
-              :  Icon(Icons.light_mode);
+          return isDarkMode ? Icon(Icons.dark_mode) : Icon(Icons.light_mode);
         },
       ),
     );

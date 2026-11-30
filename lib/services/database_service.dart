@@ -45,28 +45,28 @@ class DatabaseService {
 
   void updateBoardgame(int id, String name) async {
     final db = await database;
-    await db.update(_boardgameTableName, {
-      _boardgameNameColumnName: name
-    },
-    where: "$_boardgameIdColumnName = ?",
-    whereArgs: [id]);
+    await db.update(
+      _boardgameTableName,
+      {_boardgameNameColumnName: name},
+      where: "$_boardgameIdColumnName = ?",
+      whereArgs: [id],
+    );
   }
 
   void deleteBoardgame(int id) async {
     final db = await database;
-    await db.delete(_boardgameTableName, where: "$_boardgameIdColumnName = ?", whereArgs: [id]);
+    await db.delete(
+      _boardgameTableName,
+      where: "$_boardgameIdColumnName = ?",
+      whereArgs: [id],
+    );
   }
 
   Future<List<Boardgame>> getBoardGames() async {
     final db = await database;
     final data = await db.query(_boardgameTableName);
     return data
-        .map(
-          (e) => Boardgame(
-            id: e["id"] as int,
-            name: e["name"] as String,
-          ),
-        )
+        .map((e) => Boardgame(id: e["id"] as int, name: e["name"] as String))
         .toList();
   }
 }

@@ -37,11 +37,7 @@ class _DeletePopupState extends State<DeletePopup> {
         "Weet je zeker dat je het bordspel ${widget.name} wil verwijderen?",
       ),
       actions: <Widget>[
-        TextButton(
-          onPressed: handleDelete,
-          child: Text('Verwijderen'),
-
-        ),
+        TextButton(onPressed: handleDelete, child: Text('Verwijderen')),
         TextButton(
           child: Text('Annuleren'),
           onPressed: () => {Navigator.pop(context)},
