@@ -1,4 +1,5 @@
 import 'package:boardgame_database/components/dark_mode_button.dart';
+import 'package:boardgame_database/services/database_service.dart';
 import 'package:flutter/material.dart';
 
 class HeaderComponent extends StatelessWidget {
@@ -22,8 +23,8 @@ class HeaderComponent extends StatelessWidget {
         DarkModeButton(),
         if (isHomePage)
           IconButton(
-            onPressed: () {
-              // TODO: Hier straks database exporteren
+            onPressed: () async {
+              await DatabaseService.instance.exportDatabase();
             },
             icon: const Icon(Icons.exit_to_app),
           ),

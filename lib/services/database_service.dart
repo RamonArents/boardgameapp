@@ -1,5 +1,9 @@
+import 'dart:io';
+
 import 'package:boardgame_database/models/boardgame.dart';
-import 'package:path/path.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:sqflite/sqflite.dart';
 
 class DatabaseService {
@@ -22,7 +26,7 @@ class DatabaseService {
 
   Future<Database> getDatabase() async {
     final databaseDirPath = await getDatabasesPath();
-    final databasepath = join(databaseDirPath, "boardgames.db");
+    final databasepath = p.join(databaseDirPath, "boardgames.db");
     final database = await openDatabase(
       databasepath,
       version: 1,
@@ -68,5 +72,24 @@ class DatabaseService {
     return data
         .map((e) => Boardgame(id: e["id"] as int, name: e["name"] as String))
         .toList();
+  }
+
+  Future<void> exportDatabase() async {
+    final db = await database;
+
+    // Make sure pending SQLite changes are written to the database.
+    await db.rawQuery('PRAGMA wal_checkpoint(FULL)');
+
+    // Create a temporary copy of the database.
+    final tempDirectory = await getTemporaryDirectory();
+
+    final exportPath = p.join(tempDirectory.path, '$_boardgameTableName.db');
+
+    final exportFile = await File(db.path).copy(exportPath);
+
+    // Open the sharing menu.
+    await SharePlus.instance.share(
+      ShareParams(files: [XFile(exportFile.path)], title: 'Database export'),
+    );
   }
 }
