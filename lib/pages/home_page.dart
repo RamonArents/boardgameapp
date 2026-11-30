@@ -15,6 +15,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  String searchQuery = '';
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -40,7 +42,6 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _boardgameList() {
-    String searchQuery = '';
 
     return Consumer<BoardgameProvider>(
       builder: (context, boardgameProvider, child) {
@@ -72,7 +73,7 @@ class _HomePageState extends State<HomePage> {
                 ),
                 Expanded(
                   child: ListView.builder(
-                    itemCount: boardgames.length,
+                    itemCount: filteredBoardgames.length,
                     itemBuilder: (context, index) {
                       final Boardgame boardgame = filteredBoardgames[index];
 
